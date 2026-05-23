@@ -1,0 +1,479 @@
+/* ============================================
+   PRODUCTHUB — MINIMALIST LIGHT THEME
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    /* Clean Light Palette */
+    --bg-main:    #f4f7f9; /* สีเทาอ่อนมากๆ สบายตา */
+    --bg-card:    #ffffff;
+    --blue-600:   #2563eb;
+    --blue-500:   #3b82f6;
+    --blue-400:   #60a5fa;
+    --blue-100:   #dbeafe;
+    --blue-50:    #eff6ff;
+    --cyan-500:   #06b6d4;
+    --cyan-400:   #22d3ee;
+
+    /* Semantic */
+    --primary:       var(--blue-600);
+    --primary-hover: var(--blue-500);
+    --primary-glow:  rgba(37,99,235,0.2);
+    --accent:        var(--blue-500);
+    --danger:        #ef4444;
+    --danger-hover:  #dc2626;
+    --warning:       #f59e0b;
+    --success:       #10b981;
+
+    /* Glass (Light Mode) */
+    --glass-bg:     rgba(255, 255, 255, 0.85);
+    --glass-hover:  rgba(255, 255, 255, 1);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+
+    /* Text */
+    --text:       #1e293b; /* สีเทาเข้ม Slate 800 (ไม่อ่านยากแบบสีดำสนิท) */
+    --text-muted: #64748b; /* สีเทากลาง Slate 500 */
+    --text-dim:   #94a3b8; /* สีเทาอ่อน Slate 400 */
+
+    /* Borders */
+    --border-light: #e2e8f0;
+
+    /* Shape */
+    --radius:    16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+    --font:      'Kanit', sans-serif;
+    --ease:      all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── Base ─────────────────────────────── */
+body {
+    font-family: var(--font);
+    background: var(--bg-main);
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.04), transparent 25%);
+    min-height: 100vh;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius);
+}
+
+/* ─── App Wrapper ───────────────────────── */
+.app-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ─── Navbar ───────────────────────────── */
+.navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 62px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky; top: 0; z-index: 100;
+}
+.navbar-brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; }
+.brand-icon   { font-size: 1.4rem; }
+.brand-text   {
+    font-size: 1.2rem; font-weight: 700; letter-spacing: .5px;
+    background: linear-gradient(90deg, var(--blue-600), var(--cyan-500));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.navbar-menu  { display: flex; align-items: center; gap: .4rem; }
+.nav-link {
+    color: var(--text-muted); text-decoration: none;
+    padding: .38rem .85rem; border-radius: var(--radius-sm);
+    font-size: .9rem; font-weight: 500; transition: var(--ease);
+}
+.nav-link:hover {
+    background: var(--blue-50);
+    color: var(--blue-600);
+}
+
+/* ─── Alert ────────────────────────────── */
+.alert {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .8rem 1.5rem; margin: 1rem 2rem 0;
+    border-radius: var(--radius-sm); font-size: .9rem; font-weight: 500;
+    animation: slideDown .3s ease;
+}
+.alert-success {
+    background: #ecfdf5;
+    border: 1px solid #10b981;
+    color: #047857;
+}
+.alert-close { background: none; border: none; color: inherit; cursor: pointer; font-size: 1rem; opacity: .7; }
+.alert-close:hover { opacity: 1; }
+@keyframes slideDown {
+    from { opacity:0; transform:translateY(-8px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+
+/* ─── Layout ───────────────────────────── */
+.main-content {
+    flex: 1; padding: 2rem;
+    max-width: 1300px; width: 100%; margin: 0 auto;
+}
+.footer {
+    text-align: center; padding: 1.5rem;
+    color: var(--text-dim); font-size: .8rem;
+    border-top: 1px solid var(--border-light);
+}
+
+/* ─── Page Header ──────────────────────── */
+.page-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.6rem; flex-wrap: wrap; gap: 1rem;
+}
+.page-title { font-size: 1.65rem; font-weight: 700; letter-spacing: .3px; color: var(--text); }
+.page-sub   { color: var(--text-muted); font-size: .85rem; margin-top: .15rem; }
+
+/* ─── Buttons ──────────────────────────── */
+.btn-primary {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .6rem 1.4rem;
+    background: var(--blue-600);
+    color: #fff; font-family: var(--font); font-size: .9rem; font-weight: 500;
+    border: none; border-radius: var(--radius-sm); cursor: pointer;
+    text-decoration: none; transition: var(--ease);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-primary:hover {
+    background: var(--blue-500);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    transform: translateY(-2px);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2); }
+
+.btn-secondary {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .6rem 1.3rem;
+    background: #fff;
+    color: var(--text); font-family: var(--font); font-size: .9rem; font-weight: 500;
+    border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+    cursor: pointer; text-decoration: none; transition: var(--ease);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+.btn-secondary:hover {
+    border-color: var(--blue-300);
+    color: var(--blue-600);
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .55rem 1rem;
+    background: transparent; color: var(--text-muted);
+    font-family: var(--font); font-size: .85rem; font-weight: 500;
+    border: 1px solid transparent; border-radius: var(--radius-sm);
+    cursor: pointer; text-decoration: none; transition: var(--ease);
+}
+.btn-ghost:hover { color: var(--danger); background: #fef2f2; }
+
+/* Edit & Delete Buttons */
+.btn-edit {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .45rem 1rem;
+    background: #fff;
+    color: var(--warning); font-family: var(--font); font-size: .85rem; font-weight: 500;
+    border: 1px solid #fde68a; border-radius: var(--radius-sm);
+    cursor: pointer; text-decoration: none; transition: var(--ease);
+}
+.btn-edit:hover { background: #fffbeb; border-color: var(--warning); }
+
+.btn-delete {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .45rem 1rem;
+    background: #fff;
+    color: var(--danger); font-family: var(--font); font-size: .85rem; font-weight: 500;
+    border: 1px solid #fecaca; border-radius: var(--radius-sm);
+    cursor: pointer; transition: var(--ease);
+}
+.btn-delete:hover { background: #fef2f2; border-color: var(--danger); }
+
+/* ─── Search Bar ───────────────────────── */
+.search-bar { padding: 1.2rem; margin-bottom: 1.4rem; }
+.search-form { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+.search-input-wrap { position: relative; flex: 1; min-width: 220px; }
+.sort-select  { min-width: 175px; }
+
+/* ─── Form Inputs ──────────────────────── */
+.form-group  { margin-bottom: 1.3rem; }
+.form-label  { display: block; margin-bottom: .5rem; font-weight: 500; font-size: .9rem; color: var(--text); }
+.form-input {
+    width: 100%; padding: .8rem 1rem;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    color: var(--text); font-family: var(--font); font-size: .95rem;
+    transition: var(--ease); outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02) inset;
+}
+.form-input::placeholder { color: var(--text-dim); }
+.form-input:focus {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+}
+.form-input option { color: var(--text); }
+textarea.form-input { resize: vertical; }
+.input-error  { border-color: var(--danger) !important; box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important; }
+.error-text   { color: var(--danger); font-size: .8rem; display: block; margin-top: .4rem; font-weight: 500; }
+.required     { color: var(--danger); }
+.form-row     { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.form-actions {
+    display: flex; justify-content: flex-end; gap: .8rem;
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--border-light);
+}
+.form-card { padding: 2.5rem; max-width: 100%; }
+
+/* ─── Product List (แถวแนวนอน) ─────────── */
+.product-list { display: flex; flex-direction: column; gap: .8rem; }
+
+.product-row {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1rem 1.2rem;
+    background: #fff; /* สีพื้นหลังแถวสีขาว */
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    transition: var(--ease);
+}
+.product-row:hover {
+    border-color: var(--blue-300);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+}
+
+/* เลขลำดับ */
+.product-index {
+    min-width: 32px; height: 32px;
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: .85rem; font-weight: 600; color: var(--blue-600);
+    flex-shrink: 0;
+}
+
+/* พื้นที่กดสำหรับหน้าแรก */
+.product-clickable-area {
+    display: flex; align-items: center; gap: 1.2rem;
+    flex: 1; min-width: 0; text-decoration: none; color: inherit; cursor: pointer;
+}
+.product-clickable-area:hover .product-name { color: var(--blue-600); }
+.product-clickable-area:hover .product-thumb img { transform: scale(1.05); }
+
+/* รูปภาพ */
+.product-thumb {
+    width: 72px; height: 72px;
+    border-radius: var(--radius-xs);
+    overflow: hidden; flex-shrink: 0;
+    border: 1px solid var(--border-light);
+    background: #f8fafc;
+}
+.product-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.thumb-placeholder {
+    width: 100%; height: 100%; display: grid; place-items: center; font-size: 1.6rem; color: var(--text-dim);
+}
+
+/* ข้อมูลสินค้า */
+.product-info { flex: 1; min-width: 0; }
+.product-name {
+    font-size: 1.05rem; font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: .2rem;
+    transition: var(--ease);
+}
+.product-desc {
+    font-size: .85rem; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ราคา */
+.product-price-col {
+    display: flex; flex-direction: column; align-items: flex-end;
+    min-width: 130px; flex-shrink: 0;
+}
+.price-label { font-size: .75rem; color: var(--text-muted); margin-bottom: .2rem; font-weight: 500; }
+.price-value {
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--blue-600);
+    white-space: nowrap;
+}
+
+/* action buttons */
+.product-actions { display: flex; gap: .5rem; flex-shrink: 0; align-items: center; }
+.product-actions form { display: contents; }
+
+/* ─── Empty State ──────────────────────── */
+.empty-state { text-align: center; padding: 5rem 2rem; background: #fff; }
+.empty-icon  { font-size: 3.5rem; display: block; margin-bottom: 1rem; opacity: 0.5; }
+.empty-state h3 { font-size: 1.3rem; margin-bottom: .5rem; color: var(--text); }
+.empty-state p  { color: var(--text-muted); font-size: .9rem; }
+
+/* ─── Pagination ───────────────────────── */
+.pagination-wrap { margin-top: 2rem; display: flex; justify-content: center; }
+.pagination-nav  { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: center; }
+.page-btn {
+    padding: .5rem 1rem; border-radius: var(--radius-sm);
+    background: #fff; border: 1px solid var(--border-light);
+    color: var(--text-muted); text-decoration: none; font-size: .9rem; font-weight: 500;
+    transition: var(--ease); cursor: pointer; font-family: var(--font);
+}
+.page-btn:hover:not(.disabled):not(.active) {
+    background: var(--blue-50); border-color: var(--blue-300); color: var(--blue-600);
+}
+.page-btn.active {
+    background: var(--blue-600); border-color: var(--blue-600); color: #fff;
+    box-shadow: 0 4px 10px rgba(37,99,235,0.25);
+}
+.page-btn.disabled { opacity: .5; cursor: not-allowed; background: #f8fafc; }
+
+/* ─── Image Preview ────────────────────── */
+.image-preview {
+    width: 100%; max-height: 250px; object-fit: cover;
+    border-radius: var(--radius-sm); margin-top: .8rem;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.current-image-wrap { margin-bottom: 1rem; }
+.image-hint { font-size: .8rem; color: var(--text-muted); margin-top: .5rem; }
+
+/* ─── เลย์เอาท์หน้า Edit (2 ฝั่ง ซ้าย-ขวา) ───────────────────────── */
+.edit-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px; /* ขยายขวาอีกนิดให้อ่านง่าย */
+    gap: 24px;
+    align-items: start;
+}
+
+/* ─── ฝั่งขวา: History Sidebar ───────────────────────── */
+.history-sidebar {
+    display: flex; flex-direction: column;
+    max-height: calc(100vh - 100px); position: sticky; top: 80px;
+    padding: 1.5rem; background: #fff; border: 1px solid var(--border-light);
+}
+
+.history-header {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1.5rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+.history-header h3 { font-size: 1.15rem; font-weight: 600; color: var(--text); margin: 0; }
+
+.history-list { overflow-y: auto; padding-right: 12px; padding-left: 6px; }
+.history-list::-webkit-scrollbar { width: 4px; }
+.history-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* ─── เส้น Timeline และจุด ───────────────────────── */
+.timeline-item {
+    position: relative; padding-left: 1.8rem; padding-bottom: 1.5rem;
+    border-left: 2px solid #cbd5e1;
+}
+.timeline-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+
+.timeline-dot {
+    position: absolute; left: -6px; top: 0;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--blue-500);
+    box-shadow: 0 0 0 4px var(--blue-50);
+}
+.timeline-dot.success { background: var(--success); box-shadow: 0 0 0 4px #ecfdf5; }
+
+/* กล่องประวัติ */
+.history-card-item {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 10px; padding: 1rem 1.2rem;
+    transition: var(--ease);
+}
+.history-card-item:hover {
+    border-color: var(--blue-300);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    transform: translateX(2px);
+}
+
+.history-date { font-size: .8rem; color: var(--text-dim); margin-bottom: .6rem; }
+.history-action { font-size: .95rem; margin-bottom: .5rem; font-weight: 500; color: var(--text); }
+.history-action strong { color: var(--blue-600); }
+
+.history-change {
+    background: #f8fafc;
+    padding: .8rem; border-radius: 8px; border: 1px solid var(--border-light);
+    line-height: 1.5; margin-top: .5rem; font-size: .85rem;
+}
+.history-user { margin-top: .8rem; font-size: .8rem; color: var(--text-muted); text-align: right; }
+
+.diff-old { color: var(--danger); text-decoration: line-through; margin-right: .4rem; }
+.diff-new { color: var(--success); font-weight: 600; margin-left: .4rem; }
+/* ─── ตัวกรองราคาแบบปุ่มเล็ก (Pill Buttons) ───────────────────────── */
+.price-filter-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+.filter-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-right: 0.4rem;
+}
+.pill-btn {
+    padding: 0.5rem 1rem;
+    border: 1.5px solid #cbd5e1;   /* ขอบเหมือน input */
+    border-radius: 8px;             /* มุมมน นิดหน่อย */
+    background: white;
+    color: #374151;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.pill-btn:hover {
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+.pill-btn.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+    font-weight: 600;
+}
+
+/* ─── Responsive ───────────────────────── */
+@media (max-width: 1024px) {
+    .edit-layout { grid-template-columns: 1fr; }
+    .history-sidebar { position: static; max-height: 500px; }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 0 1rem; }
+    .main-content { padding: 1rem; }
+    .alert { margin: .75rem 1rem 0; }
+    .product-row { flex-wrap: wrap; gap: .8rem; }
+    .product-price-col { align-items: flex-start; min-width: auto; }
+    .form-row { grid-template-columns: 1fr; }
+    .page-header { flex-direction: column; align-items: flex-start; }
+    .search-form { flex-direction: column; }
+    .search-input-wrap, .sort-select { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .product-index { display: none; }
+    .product-thumb { width: 52px; height: 52px; }
+    .product-actions { width: 100%; justify-content: flex-end; }
+}
